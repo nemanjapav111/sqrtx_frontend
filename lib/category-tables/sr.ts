@@ -93,7 +93,7 @@ const categories: CategoryTable["categories"] = [
   ["tailor", "Tailor & shoe repair", "Krojač i popravka obuće"],
   ["device-repair", "Phone & computer repair", "Popravka telefona i računara"],
   ["laundry", "Laundry & dry cleaning", "Praonica i hemijsko čišćenje"],
-  ["pet-services", "Pet grooming & boarding", "Šišanje i čuvanje ljubimaca"],
+  ["pet-services", "Pet services", "Usluge za ljubimce"],
   ["funeral", "Funeral services", "Pogrebne usluge"],
   ["community", "Non-profit & community", "Udruženja i neprofitne"],
   ["personal-services", "Personal services", "Lične usluge"],
