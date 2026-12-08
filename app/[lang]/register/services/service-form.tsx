@@ -97,7 +97,8 @@ export default function ServiceForm({
       setCategories((known) =>
         known.some((c) => c.toLowerCase() === service.category.toLowerCase()) ? known : [service.category, ...known],
       );
-      setValues(emptyService);
+      // The next service starts with the same cities (most owners serve the same places with everything they offer): they can take them off.
+      setValues({ ...emptyService, servedCities: values.servedCities, servedStates: values.servedStates });
       setSubmitted(false);
       setNotice(fill(text.added, { name: service.service_name }));
       setAdded((n) => n + 1);
@@ -178,7 +179,7 @@ export default function ServiceForm({
           className={`flex w-full flex-col items-center ${pending ? "opacity-40" : ""}`}
         >
           <div className="flex w-full max-w-135 flex-col gap-5 px-5 pb-17.5 md:pb-8">
-            <ServiceFields values={values} onChange={setValues} invalid={invalid} categories={categories} currency={currency} />
+            <ServiceFields values={values} onChange={setValues} invalid={invalid} categories={categories} currency={currency} startWithLastCities />
           </div>
 
           {/* What is going on (the upload, or "... was added") sits right above the buttons. Its space is always reserved, so it never moves anything. */}

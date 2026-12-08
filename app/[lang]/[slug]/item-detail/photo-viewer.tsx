@@ -83,7 +83,7 @@ export default function PhotoViewer({
     return () => document.removeEventListener("keydown", onKey);
   }, [onClose, go]);
 
-  const neighbours = images.length > 1 ? [images[(index + 1) % images.length], images[(index - 1 + images.length) % images.length]] : [];
+  const neighbours = images.length > 1 ? [...new Set([images[(index + 1) % images.length], images[(index - 1 + images.length) % images.length]])] : []; // with two photos, next and previous are the same one: listed once (React keys)
   const control = "flex size-11 cursor-pointer items-center justify-center bg-black/50 text-white hover:bg-black/70";
 
   // Drawn straight into the page's body, not inside the product's overlay (components/item-overlay.tsx): that sits under the top bar so the account menu can open over it, and the viewer must cover the whole window.

@@ -64,3 +64,8 @@ export function usStateCode(state: string): string {
   const upper = trimmed.toUpperCase();
   return CODES.has(upper) ? upper : trimmed;
 }
+
+/** Every state with its code and full name, alphabetical by name ("TX", "Texas"): for the picker of whole states a service covers. */
+export const US_STATE_LIST: { code: string; name: string }[] = Object.entries(US_STATES)
+  .map(([name, code]) => ({ code, name: name.replace(/\b[a-z]/g, (c) => c.toUpperCase()).replace(/ Of /, " of ") }))
+  .sort((a, b) => a.name.localeCompare(b.name));

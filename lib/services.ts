@@ -3,6 +3,7 @@ import { apiUpload, type UploadStatus } from "@/lib/upload";
 import { priceOk } from "@/lib/products";
 import { isSaved, type PickedPhoto, type ZonePhoto } from "@/lib/photos";
 import type { ServicePriceType } from "@/lib/price";
+import type { ServedCity } from "@/lib/cities";
 
 export { priceOk };
 
@@ -23,6 +24,8 @@ export interface Service {
   description: string;
   duration: string | null;
   service_area: string | null;
+  served_states?: string[]; // US states it covers as a whole (two-letter codes)
+  served_cities?: ServedCity[]; // the cities it serves besides its business's own (own services and the public service page; an API without them: none)
 }
 
 // A photo the user picked, waiting to be uploaded with the service. The id only tells the photos apart on screen.
@@ -36,7 +39,9 @@ export interface ServiceValues {
   category: string;
   description: string;
   duration: string; // optional: how long it takes
-  serviceArea: string; // optional: where the business works
+  serviceArea: string; // optional: where the business works (free text, shown on the page)
+  servedStates: string[]; // optional: US states it covers as a whole (codes like "TX"): every city of such a state finds it
+  servedCities: ServedCity[]; // optional: the exact cities it serves besides the business's own, which always counts (the location filter uses them)
   images: ServiceImage[]; // in the order shown: the first one is the main photo
 }
 
@@ -48,10 +53,12 @@ export const emptyService: ServiceValues = {
   description: "",
   duration: "",
   serviceArea: "",
+  servedStates: [],
+  servedCities: [],
   images: [],
 };
 
-// The form is untouched: nothing typed, nothing picked.
+// The form is untouched: nothing typed, nothing picked. (The cities are left out: a new service starts with the cities of the last one, which is no work of the owner's.)
 export const isEmptyService = (v: ServiceValues) =>
   !v.name.trim() &&
   !v.price.trim() &&
@@ -90,6 +97,8 @@ export function createService(v: ServiceValues, onProgress?: (status: UploadStat
   form.append("price_type", v.priceType);
   if (v.duration.trim()) form.append("duration", v.duration.trim());
   if (v.serviceArea.trim()) form.append("service_area", v.serviceArea.trim());
+  if (v.servedStates.length > 0) form.append("served_states", JSON.stringify(v.servedStates));
+  if (v.servedCities.length > 0) form.append("served_city_ids", JSON.stringify(v.servedCities.map((c) => c.id))); // one field with a JSON list: a multipart field can't hold a list
   for (const image of v.images) if (!isSaved(image)) form.append("images", image.file);
   return apiUpload<Service>("/service", { method: "POST", body: form, onProgress });
 }
@@ -159,6 +168,8 @@ export function valuesFromService(p: MyService): ServiceValues {
     description: p.description,
     duration: p.duration ?? "",
     serviceArea: p.service_area ?? "",
+    servedStates: p.served_states ?? [],
+    servedCities: p.served_cities ?? [],
     images,
   };
 }
@@ -183,6 +194,11 @@ export async function saveServiceEdits(original: MyService, v: ServiceValues, on
   if (v.priceType !== (original.price_type ?? "exact")) changes.price_type = v.priceType;
   if (v.duration.trim() !== (original.duration ?? "")) changes.duration = v.duration.trim() || null; // null clears it
   if (v.serviceArea.trim() !== (original.service_area ?? "")) changes.service_area = v.serviceArea.trim() || null;
+  const cityIds = v.servedCities.map((c) => c.id);
+  const oldCityIds = (original.served_cities ?? []).map((c) => c.id);
+  if (cityIds.length !== oldCityIds.length || cityIds.some((id) => !oldCityIds.includes(id))) changes.served_city_ids = cityIds; // [] clears them
+  const oldStates = original.served_states ?? [];
+  if (v.servedStates.length !== oldStates.length || v.servedStates.some((code) => !oldStates.includes(code))) changes.served_states = v.servedStates; // [] clears them
   if (Object.keys(changes).length > 0) await apiFetch(`/service/${original.id}`, jsonBody("PATCH", changes));
 
   const keptIds = new Set(v.images.filter(isSaved).map((image) => image.id));

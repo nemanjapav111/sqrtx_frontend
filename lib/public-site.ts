@@ -151,7 +151,9 @@ export interface PublicServiceDetail {
   category: string;
   description: string;
   duration: string | null; // how long it takes (optional)
-  service_area: string | null; // where the business works (optional)
+  service_area: string | null; // where the business works (optional; services saved before the cities existed)
+  served_cities?: { id: number; name: string; state_code: string | null }[]; // the cities it serves besides its business's own
+  served_states?: string[]; // US states it covers as a whole (codes)
   user_id: string;
   images: PublicProductImage[];
 }

@@ -2,6 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import ItemDetail from "@/app/[lang]/[slug]/item-detail/item-detail";
 import { CompanyLine } from "@/app/[lang]/components/company-line";
 import { asLocale } from "@/lib/i18n";
+import { serviceAreaText } from "@/lib/service-area";
 import { idFromSegment, serviceSegment, slugOfCompanyUrl } from "@/lib/product-url";
 import { getBusinessByUserId, getServiceAnywhere } from "@/lib/public-site";
 import { getDictionary } from "../../../dictionaries";
@@ -26,7 +27,7 @@ export async function MarketService({ lang, segment, intercepted = false }: { la
     priceType: service.price_type,
     description: service.description,
     images: service.images,
-    service: { duration: service.duration, area: service.service_area },
+    service: { duration: service.duration, area: serviceAreaText(service, business, dictionary.item.allOfState) },
   };
   return (
     <ItemDetail

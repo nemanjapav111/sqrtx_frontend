@@ -5,8 +5,10 @@ import Field from "@/app/[lang]/components/field";
 import { useCommonText } from "@/app/[lang]/components/lang-context";
 import ImageZone from "@/app/[lang]/components/image-zone";
 import PriceTypePicker from "@/app/[lang]/components/price-type-picker";
+import ServedCitiesField from "@/app/[lang]/components/served-cities-field";
+import ServedStatesField from "@/app/[lang]/components/served-states-field";
 import { currencySymbol } from "@/lib/price";
-import { MAX_SERVICE_IMAGES, SERVICE_AREA_MAX_LENGTH, SERVICE_DURATION_MAX_LENGTH, type ServiceField, type ServiceValues } from "@/lib/services";
+import { MAX_SERVICE_IMAGES, SERVICE_DURATION_MAX_LENGTH, type ServiceField, type ServiceValues } from "@/lib/services";
 
 // The form control that gets the cursor for each field that needs fixing.
 export const CONTROL_NAME: Record<ServiceField, string> = {
@@ -27,12 +29,14 @@ export default function ServiceFields({
   invalid,
   categories,
   currency,
+  startWithLastCities = false,
 }: {
   values: ServiceValues;
   onChange: (update: (current: ServiceValues) => ServiceValues) => void;
   invalid: (field: ServiceField) => boolean;
   categories: string[];
   currency: string; // the business's currency: its symbol starts the price box
+  startWithLastCities?: boolean; // a NEW service: the cities box starts with the cities of the owner's latest service
 }) {
   const t = useCommonText().serviceFields;
   const set = (change: Partial<ServiceValues>) => onChange((v) => ({ ...v, ...change }));
@@ -82,16 +86,9 @@ export default function ServiceFields({
         onChange={(v) => set({ duration: v })}
         invalid={false}
       />
-      <Field
-        label={t.area}
-        name="serviceArea"
-        type="text"
-        placeholder={t.areaPlaceholder}
-        maxLength={SERVICE_AREA_MAX_LENGTH}
-        value={values.serviceArea}
-        onChange={(v) => set({ serviceArea: v })}
-        invalid={false}
-      />
+      {/* The exact cities (US businesses only: the box hides itself otherwise) (the old free-text area line is gone: a service shows its business's city, these cities and whole states). */}
+      <ServedCitiesField value={values.servedCities} onChange={(servedCities) => set({ servedCities })} prefill={startWithLastCities} />
+      <ServedStatesField value={values.servedStates} onChange={(servedStates) => set({ servedStates })} />
       <ImageZone
         images={values.images}
         invalid={invalid("images")}

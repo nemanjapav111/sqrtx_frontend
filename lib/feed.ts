@@ -182,6 +182,7 @@ export async function fetchFeedCities(kind: FeedKind, country: string, signal?: 
   return ((await response.json()) as { cities: FeedCity[] }).cities;
 }
 
+
 /** One page of the feed, asked for from the browser (public: no login). Throws if the API can't answer. */
 export async function fetchFeedPage(
   options: FeedOptions,

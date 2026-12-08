@@ -1,5 +1,6 @@
 import { notFound, permanentRedirect } from "next/navigation";
 import { asLocale, businessBase } from "@/lib/i18n";
+import { serviceAreaText } from "@/lib/service-area";
 import { idFromSegment, serviceSegment } from "@/lib/product-url";
 import { getBusiness, getService } from "@/lib/public-site";
 import ItemDetail from "../../item-detail/item-detail";
@@ -19,15 +20,15 @@ export async function BusinessService({ lang: langPart, slug, segment, intercept
   // Any other form of the address (the bare id, an old name, other capitals) goes to the current one.
   const current = serviceSegment(service.service_name, service.id);
   if (segment !== current && !intercepted) permanentRedirect(`${businessBase(slug.toLowerCase(), lang)}/service/${current}`);
+  const dictionary = await getDictionary(lang);
   const item = {
     name: service.service_name,
     price: service.price,
     priceType: service.price_type,
     description: service.description,
     images: service.images,
-    service: { duration: service.duration, area: service.service_area },
+    service: { duration: service.duration, area: serviceAreaText(service, business, dictionary.item.allOfState) },
   };
-  const dictionary = await getDictionary(lang);
   return (
     <ItemDetail
       item={item}

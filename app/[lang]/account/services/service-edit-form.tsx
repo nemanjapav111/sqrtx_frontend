@@ -165,7 +165,7 @@ export default function ServiceEditForm({
           className={`flex w-full flex-col items-center transition-opacity duration-200 ${pending ? "opacity-40" : ""}`}
         >
           <div className="flex w-full max-w-135 flex-col gap-5 px-5 pb-10 md:pb-8">
-            <ServiceFields values={values} onChange={setValues} invalid={invalid} categories={categories} currency={currency} />
+            <ServiceFields values={values} onChange={setValues} invalid={invalid} categories={categories} currency={currency} startWithLastCities={!editing} />
           </div>
 
           <div className="w-full max-w-135 px-5">
