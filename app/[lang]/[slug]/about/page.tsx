@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
+import { aboutSeo, businessPageUrl, seoMetadata } from "@/lib/business-seo";
 import { asLocale, fill } from "@/lib/i18n";
 import { getBusiness } from "@/lib/public-site";
 import { getDictionary } from "../../dictionaries";
@@ -11,11 +12,12 @@ import { getDictionary } from "../../dictionaries";
 //  - The owner's line breaks and empty lines are kept (the design has three paragraphs). The design has no heading; one is there for
 //    search engines and screen readers only.
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { lang, slug } = await params;
   const business = await getBusiness(slug);
   if (!business) return {};
-  return { title: fill((await getDictionary(asLocale(lang))).business.about.metaTitle, { name: business.company_name }) };
+  const { business: text } = await getDictionary(asLocale(lang));
+  return seoMetadata(aboutSeo(business, text.seo), businessPageUrl(slug, asLocale(lang), "/about"), parent);
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {

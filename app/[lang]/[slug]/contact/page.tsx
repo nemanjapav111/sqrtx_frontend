@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
+import { contactSeo, businessPageUrl, seoMetadata } from "@/lib/business-seo";
 import type { Dictionary } from "@/app/[lang]/dictionaries/en";
 import { asLocale, countryName, fill } from "@/lib/i18n";
 import { getBusiness, type PublicBusiness } from "@/lib/public-site";
@@ -28,11 +29,12 @@ import ContactMap from "./contact-map";
 // the service refuses the request) OpenStreetMap's embedded map behind a "Show map" button (map-embed.tsx, about 345 KB of script, so it loads only
 // when pressed) takes its place.
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { lang, slug } = await params;
   const business = await getBusiness(slug);
   if (!business) return {};
-  return { title: fill((await getDictionary(asLocale(lang))).business.contact.metaTitle, { name: business.company_name }) };
+  const { business: text } = await getDictionary(asLocale(lang));
+  return seoMetadata(contactSeo(business, text.seo), businessPageUrl(slug, asLocale(lang), "/contact"), parent);
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {

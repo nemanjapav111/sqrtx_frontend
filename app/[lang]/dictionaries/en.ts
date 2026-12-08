@@ -228,6 +228,26 @@ export const en = {
   business: {
     pages: { label: "Pages", products: "Products", services: "Services", contact: "Contact", about: "About" },
     backToSqrtx: "Back to sqrtx",
+    // What search engines show for a business's pages (lib/business-seo.ts adds " | sqrtx" to the titles).
+    seo: {
+      homeTitle: "{name} in {place}",
+      homeTitleServices: "{name}: {services} in {place}",
+      homeTitleServicesNoPlace: "{name}: {services}",
+      servicesInPlace: "{services} in {place}.",
+      offers: "{name} offers {services} in {place}.",
+      offersNoServices: "{name} in {place}.",
+      offersNoPlace: "{name} offers {services}.",
+      seeMore: "See photos, prices and contact info on sqrtx.",
+      aboutTitle: "About {name} in {place}",
+      aboutTitleNoPlace: "About {name}",
+      aboutDescription: "Learn about {name} and see its contact info on sqrtx.",
+      contactTitle: "Contact {name} in {place}",
+      contactTitleNoPlace: "Contact {name}",
+      contactDescription: "Contact {name}: send a message or email from its page on sqrtx.",
+      contactDescriptionPhone: "Contact {name}: call {phone}, email or send a message on sqrtx.",
+      servicesTitle: "{name} services in {place}",
+      servicesTitleNoPlace: "{name} services",
+    },
     readMore: "Read more",
     search: {
       products: "Search products",
@@ -251,12 +271,10 @@ export const en = {
       seeMoreFor: "See more: {name}",
     },
     about: {
-      metaTitle: "About – {name}",
       heading: "About {name}",
       empty: "This business hasn't written anything about itself yet.",
     },
     contact: {
-      metaTitle: "Contact – {name}",
       sendTitle: "Send a message",
       getDirections: "Get directions",
       showMap: "Show map",

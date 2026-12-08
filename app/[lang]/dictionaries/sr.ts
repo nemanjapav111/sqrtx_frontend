@@ -227,6 +227,25 @@ export const sr: Dictionary = {
   },
   business: {
     pages: { label: "Stranice", products: "Proizvodi", services: "Usluge", contact: "Kontakt", about: "O nama" },
+    seo: {
+      homeTitle: "{name} – {place}",
+      homeTitleServices: "{name}: {services} – {place}",
+      homeTitleServicesNoPlace: "{name}: {services}",
+      servicesInPlace: "{services} – {place}.",
+      offers: "{name} – {place}. U ponudi: {services}.",
+      offersNoServices: "{name} – {place}.",
+      offersNoPlace: "{name}. U ponudi: {services}.",
+      seeMore: "Fotografije, cene i kontakt na sqrtx-u.",
+      aboutTitle: "O nama – {name}, {place}",
+      aboutTitleNoPlace: "O nama – {name}",
+      aboutDescription: "Saznajte više o firmi {name} i pogledajte kontakt na sqrtx-u.",
+      contactTitle: "Kontakt – {name}, {place}",
+      contactTitleNoPlace: "Kontakt – {name}",
+      contactDescription: "Kontakt – {name}: pošaljite poruku ili email sa stranice na sqrtx-u.",
+      contactDescriptionPhone: "Kontakt – {name}: pozovite {phone}, pošaljite email ili poruku na sqrtx-u.",
+      servicesTitle: "Usluge – {name}, {place}",
+      servicesTitleNoPlace: "Usluge – {name}",
+    },
     backToSqrtx: "Nazad na sqrtx",
     readMore: "Pročitajte više",
     search: {
@@ -251,12 +270,10 @@ export const sr: Dictionary = {
       seeMoreFor: "Pogledajte više: {name}",
     },
     about: {
-      metaTitle: "O nama – {name}",
       heading: "O firmi {name}",
       empty: "Ova firma još nije napisala ništa o sebi.",
     },
     contact: {
-      metaTitle: "Kontakt – {name}",
       sendTitle: "Pošaljite poruku",
       getDirections: "Prikaži putanju",
       showMap: "Prikaži mapu",

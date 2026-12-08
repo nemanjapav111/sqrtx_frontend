@@ -1,5 +1,10 @@
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
-import { getBusiness, getProductsPage, getServicesPage } from "@/lib/public-site";
+import { businessPageUrl, homeSeo, itemNames, seoMetadata } from "@/lib/business-seo";
+import { asLocale } from "@/lib/i18n";
+import { getBusiness, getProductsPage, getServicesPage, type PublicBusiness } from "@/lib/public-site";
+import { getDictionary } from "../dictionaries";
+import BusinessJsonLd from "./business-json-ld";
 import ProductList from "./product-list";
 import ServiceList from "./service-list";
 
@@ -9,8 +14,25 @@ import ServiceList from "./service-list";
 // design (Figma 2063:8869, "Products Phone new") extended for tablet/desktop. A services-only business opens on its Services
 // page (services/page.tsx is the same page at /services for a business that lists both).
 // Only the FIRST page of products is built here (and kept, see generateStaticParams in the layout); the list asks for the rest.
-export default async function BusinessHome({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+
+// The names in the title and description: the services, or the products of a business that lists only products. (The same saved answers the
+// lists are drawn from.)
+async function pageSeo(business: PublicBusiness, lang: string) {
+  const { business: text } = await getDictionary(asLocale(lang));
+  const services = business.provides === "products" ? [] : (await getServicesPage(business.user_id)).items;
+  const names = services.length > 0 ? services.map((s) => s.service_name) : (await getProductsPage(business.user_id)).items.map((p) => p.product_name);
+  return { services, words: homeSeo(business, itemNames(names), text.seo), servicesLabel: text.pages.services };
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
+  const { lang, slug } = await params;
+  const business = await getBusiness(slug);
+  if (!business) return {};
+  return seoMetadata((await pageSeo(business, lang)).words, businessPageUrl(slug, asLocale(lang)), parent);
+}
+
+export default async function BusinessHome({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
   const business = await getBusiness(slug);
   if (!business) notFound();
 
@@ -19,11 +41,24 @@ export default async function BusinessHome({ params }: { params: Promise<{ slug:
   const state = business.state_province && business.state_province.toLowerCase() !== business.city.toLowerCase() ? business.state_province : null;
   const intro = { place: [business.city, state].filter(Boolean).join(", "), about: business.about_company };
 
+  const seo = await pageSeo(business, lang);
+  const jsonLd = <BusinessJsonLd business={business} slug={slug} lang={asLocale(lang)} description={seo.words.description} services={seo.services} servicesLabel={seo.servicesLabel} />;
+
   if (business.provides === "services") {
     const services = await getServicesPage(business.user_id);
-    return <ServiceList initial={services} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} intro={intro} />;
+    return (
+      <>
+        {jsonLd}
+        <ServiceList initial={services} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} intro={intro} />
+      </>
+    );
   }
 
   const initial = await getProductsPage(business.user_id);
-  return <ProductList initial={initial} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} intro={intro} />;
+  return (
+    <>
+      {jsonLd}
+      <ProductList initial={initial} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} intro={intro} />
+    </>
+  );
 }
