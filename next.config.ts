@@ -4,6 +4,9 @@ const nextConfig: NextConfig = {
   // Development only: the address of this computer on the local network, so a phone on the same Wi-Fi can open the dev server (Next blocks other hosts by default).
   allowedDevOrigins: ["192.168.1.6"],
   devIndicators: false,
+  // The browser-side page cache of Next's router keeps pages it opened or prefetched for 5 minutes by default, so a business's page seen before an edit was shown again
+  // unchanged when the visitor came back inside that time. 30 seconds is the smallest allowed; Back / Forward still come back instantly.
+  experimental: { staleTimes: { dynamic: 0, static: 30 } },
   // Every page of a business (sqrtx.co/<address>, its product pages, and what the browser fetches when moving between them)
   // carries the label "business-<address>". A CDN in front of the site (Cloudflare) keeps the label with each copy it saves, so
   // lib/cloudflare-purge.ts can drop every saved copy of ONE business in a single call when its owner saves something. The
