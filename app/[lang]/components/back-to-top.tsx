@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCommonText } from "./lang-context";
 
@@ -16,6 +17,8 @@ const FADE_IN_MS = 420;
 export default function BackToTop() {
   const label = useCommonText().backToTop;
   const [visible, setVisible] = useState(false);
+  // Not on a product's or a service's own page (drawn above its list, scrolling on its own: the arrow would take the list underneath to its top, out of sight).
+  const onItem = /(^|\/)(product|service)\/[^/]+\/?$/.test(usePathname());
   const going = useRef(false); // a second tap during the fade does nothing
 
   useEffect(() => {
@@ -45,16 +48,17 @@ export default function BackToTop() {
     }
   };
 
+  const shown = visible && !onItem;
   return (
     <button
       type="button"
       onClick={() => void goTop()}
       aria-label={label}
       title={label}
-      aria-hidden={!visible}
-      tabIndex={visible ? 0 : -1}
+      aria-hidden={!shown}
+      tabIndex={shown ? 0 : -1}
       className={`fixed right-3 bottom-[calc(70px+env(safe-area-inset-bottom))] z-20 flex size-9.5 cursor-pointer items-center justify-center border border-[#d4d4d4] bg-white text-[#1a1a1a] shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-[opacity,translate,background-color,color,scale] duration-300 ease-out hover:border-black hover:bg-black hover:text-white active:scale-95 md:right-5 md:bottom-5 ${
-        visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2.5 opacity-0"
+        shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-2.5 opacity-0"
       }`}
     >
       <svg aria-hidden viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" strokeLinejoin="miter">
