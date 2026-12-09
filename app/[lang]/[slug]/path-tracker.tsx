@@ -51,3 +51,7 @@ export const wasBack = () => {
 };
 /** The same, without using it up (to look at it more than once). */
 export const recentBack = () => Date.now() - backAt < BACK_SIGNAL_MS;
+/** Ends the signal (a Back that only closed the photo viewer led to no new page). */
+export const clearBack = () => {
+  backAt = 0;
+};

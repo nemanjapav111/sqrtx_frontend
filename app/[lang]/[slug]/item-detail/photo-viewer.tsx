@@ -7,6 +7,7 @@ import type { Dictionary } from "@/app/[lang]/dictionaries/en";
 import { fill } from "@/lib/i18n";
 import PlaceholderPicture, { markSeen } from "@/app/[lang]/components/placeholder-picture";
 import type { PublicProductImage } from "@/lib/public-site";
+import { clearBack } from "../path-tracker";
 import ZoomStage from "./zoom-stage";
 
 // The photo viewer: the product page's big photo, opened over the whole window (click the photo) in the "full" size the API makes
@@ -24,7 +25,7 @@ export default function PhotoViewer({
   index,
   name,
   onStep,
-  onClose,
+  onClose: closeNow,
   text,
 }: {
   images: PublicProductImage[];
@@ -47,6 +48,30 @@ export default function PhotoViewer({
     },
     [onStep],
   );
+
+  // Back (the browser's, the phone's, a mouse button) closes the viewer and nothing else: opening it adds one history entry (same address), so Back only removes that entry,
+  // and the popup / page below stays. Every other way to close (x, Escape, the dark ground, a tap on the photo) goes through `close`, which presses Back itself so the entry is
+  // not left behind. Next.js's own pushState keeps its router state in the entry, so Back into it is understood by the router (no reload).
+  const pushed = useRef(false);
+  const onPop = useRef(closeNow);
+  onPop.current = closeNow;
+  useEffect(() => {
+    if (!pushed.current) {
+      pushed.current = true;
+      window.history.pushState(null, "", window.location.href);
+    }
+    const onPopState = () => {
+      pushed.current = false;
+      clearBack(); // this Back only closed the viewer: it is not a "going back to a list" (path-tracker.tsx)
+      onPop.current();
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+  const onClose = useCallback(() => {
+    if (pushed.current) window.history.back(); // the popstate above then closes the viewer
+    else closeNow();
+  }, [closeNow]);
 
   // The page behind stays still while the viewer is open. Its scrollbar goes with the scrolling, and the page behind does not move
   // when it goes (see keep-width in globals.css).
