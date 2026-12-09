@@ -147,7 +147,7 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
 
   const bar = variant === "bar";
   const desktop = variant === "desktop";
-  const cityText = near ? `${t.nearMe} · ${cityLabel(city)}` : city ? cityLabel(city) : ""; // "Austin, TX" for a US city with a state (the chosen city also holds its state: see cityValue in lib/feed.ts)
+  const cityText = near ? (bar ? t.nearMe : `${t.nearMe} · ${cityLabel(city)}`) : city ? cityLabel(city) : ""; // "Austin, TX" for a US city with a state (the chosen city also holds its state: see cityValue in lib/feed.ts)
   const label = cityText || country || (bar ? t.label : t.allShort); // the phone's bottom bar has room for a word that says what the pin is
   const place = near ? t.nearMe : cityText || (country ? countryName(country, lang) : t.allCountriesLower);
 
