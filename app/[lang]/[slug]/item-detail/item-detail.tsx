@@ -12,6 +12,7 @@ import { fill } from "@/lib/i18n";
 import { formatPrice, formatServicePrice } from "@/lib/price";
 import type { PublicBusiness, PublicProductImage } from "@/lib/public-site";
 import BackToProducts from "../back-to-products";
+import { clearBack } from "../path-tracker";
 import { hasVisited, recentBack } from "../path-tracker";
 import PhotoViewer from "./photo-viewer";
 
@@ -99,6 +100,28 @@ export default function ItemDetail({
   }, [contactOpen]);
   // The contact box floats over the page, so it closes like the account menu does: a click outside it (that click does nothing else), or Escape.
   usePopupDismiss(contactOpen, contactRef, () => setContactOpen(false));
+  // PHONE: the contact sheet takes one history entry (same address), so Back closes the sheet and nothing else. Closing it any other way (the dimmed page, the button, a tap
+  // outside) removes that entry again with history.back(), so a later Back still goes where it should. Not from 768px up (the popup under the button), and not when the page is
+  // left while the sheet is open (the entry is then simply part of the history, like any other).
+  const sheetEntry = useRef(false);
+  useEffect(() => {
+    if (contactOpen) {
+      if (!window.matchMedia("(max-width: 767px)").matches || sheetEntry.current) return;
+      sheetEntry.current = true;
+      window.history.pushState(null, "", window.location.href);
+      const onPop = () => {
+        sheetEntry.current = false;
+        clearBack(); // this Back only closed the sheet (path-tracker.tsx)
+        setContactOpen(false);
+      };
+      window.addEventListener("popstate", onPop, { once: true });
+      return () => window.removeEventListener("popstate", onPop);
+    }
+    if (sheetEntry.current) {
+      sheetEntry.current = false;
+      window.history.back();
+    }
+  }, [contactOpen]);
   // Opened by a click on a card, the page starts at its top. Next.js scrolls there itself only when it finds a first element of this page to scroll to, which it does not always on a business's
   // pages (the page is left at the list's scroll position, partly down), so it is done here. Not after Back / Forward or on a fresh load: the browser puts the page where the visitor left it.
   useLayoutEffect(() => {
