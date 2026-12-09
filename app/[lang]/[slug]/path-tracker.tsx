@@ -55,3 +55,8 @@ export const recentBack = () => Date.now() - backAt < BACK_SIGNAL_MS;
 export const clearBack = () => {
   backAt = 0;
 };
+/** Removes a history entry that a popup of ours added (the contact sheet, the location list): history.back(), without leaving the "going back" signal behind (the popstate it fires is not a move to another page). */
+export const popEntry = () => {
+  window.addEventListener("popstate", clearBack, { once: true }); // added after this file's own popstate listener, so it runs after it
+  window.history.back();
+};

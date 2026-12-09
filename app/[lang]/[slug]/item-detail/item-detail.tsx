@@ -12,7 +12,7 @@ import { fill } from "@/lib/i18n";
 import { formatPrice, formatServicePrice } from "@/lib/price";
 import type { PublicBusiness, PublicProductImage } from "@/lib/public-site";
 import BackToProducts from "../back-to-products";
-import { clearBack } from "../path-tracker";
+import { clearBack, popEntry } from "../path-tracker";
 import { hasVisited, recentBack } from "../path-tracker";
 import PhotoViewer from "./photo-viewer";
 
@@ -119,7 +119,7 @@ export default function ItemDetail({
     }
     if (sheetEntry.current) {
       sheetEntry.current = false;
-      window.history.back();
+      popEntry();
     }
   }, [contactOpen]);
   // Opened by a click on a card, the page starts at its top. Next.js scrolls there itself only when it finds a first element of this page to scroll to, which it does not always on a business's

@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ALL_COUNTRIES, cityLabel, cityMatchesSearch, cityValue, countryName, fetchFeedCities, isChosenCity, KM_PER_MILE, nearRadius, nearValue, parseNear, type FeedCity, type FeedKind } from "@/lib/feed";
+import { clearBack, popEntry } from "@/app/[lang]/[slug]/path-tracker";
 import { useLang } from "@/app/[lang]/components/lang-context";
 import { usePopupDismiss } from "@/app/[lang]/components/use-popup-dismiss";
 import { POPUP_GAP, POPUP_HEADING, POPUP_PANEL, POPUP_ROW, TICK } from "@/app/[lang]/components/popup";
@@ -109,6 +110,28 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
       { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
     );
   };
+
+  // PHONE (the bottom bar's list): the open list takes one history entry (same address), so Back closes the list and nothing else; closing it any other way removes that entry
+  // again (same idea as the contact sheet in item-detail.tsx).
+  const listEntry = useRef(false);
+  useEffect(() => {
+    if (open) {
+      if (variant !== "bar" || !window.matchMedia("(max-width: 767px)").matches || listEntry.current) return;
+      listEntry.current = true;
+      window.history.pushState(null, "", window.location.href);
+      const onPop = () => {
+        listEntry.current = false;
+        clearBack();
+        setOpen(false);
+      };
+      window.addEventListener("popstate", onPop, { once: true });
+      return () => window.removeEventListener("popstate", onPop);
+    }
+    if (listEntry.current) {
+      listEntry.current = false;
+      popEntry();
+    }
+  }, [open, variant]);
 
   // Closes on a click outside it (that click does nothing else), or on Escape: components/use-popup-dismiss.ts.
   usePopupDismiss(open, rootRef, () => setOpen(false));
