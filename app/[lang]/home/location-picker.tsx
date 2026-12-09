@@ -41,6 +41,21 @@ function useKind(): FeedKind {
 // The look of the list (card, rows, tick) is the site's popup look, shared with the other popups (components/popup.tsx).
 const ROW = POPUP_ROW;
 
+interface NearestPlace {
+  name: string;
+  country_code: string;
+  state_code: string | null;
+}
+/** The nearest city to a point (GET /city/nearest), or null when it cannot be asked (the row then shows no place name). */
+async function nearestPlace(lat: number, lng: number): Promise<NearestPlace | null> {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/city/nearest?lat=${lat}&lng=${lng}`);
+    return response.ok ? ((await response.json()) as NearestPlace | null) : null;
+  } catch {
+    return null;
+  }
+}
+
 export default function LocationPicker({ variant, className = "" }: { variant: "bar" | "tablet" | "desktop"; className?: string }) {
   const { country: chosenCountry, countries, setCountry, city, setCity, text } = useHome();
   const country = chosenCountry ?? ""; // not known yet (home-context.tsx): the button says nothing until it is
@@ -83,13 +98,7 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
       async (position) => {
         const { latitude, longitude } = position.coords;
         // Where the visitor really is decides the unit (miles in the United States, km elsewhere), not the country picked in the list.
-        let place: { name: string; country_code: string; state_code: string | null } | null = null;
-        try {
-          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/city/nearest?lat=${latitude}&lng=${longitude}`);
-          if (response.ok) place = (await response.json()) as typeof place;
-        } catch {
-          // no name: the row just shows none, the unit follows the picked country
-        }
+        const place = await nearestPlace(latitude, longitude);
         const miles = place ? place.country_code === "US" : defaultUnit === "mi";
         setLocating("idle");
         setSlider(miles ? 25 : 40);
