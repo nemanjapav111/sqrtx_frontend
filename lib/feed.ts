@@ -110,7 +110,12 @@ export function feedQuery({ q = "", category = "", country = "", city = "", phot
   if (q) params.set("q", q);
   if (category) params.set("business_category", category);
   if (country) params.set("country", country);
-  if (country && city) {
+  const near = parseNear(city);
+  if (near) {
+    params.set("lat", String(near.lat));
+    params.set("lng", String(near.lng));
+    params.set("radius_km", String(near.km));
+  } else if (country && city) {
     // a city belongs to its country: without one it is not sent. A US city also carries its state (see cityValue).
     const place = splitCityValue(city);
     params.set("city", place.city);
@@ -143,9 +148,33 @@ export function splitCityValue(value: string): { city: string; state: string } {
 
 /** The text of a city for the screen: "Austin, TX" for a US city with a state, the plain name otherwise. */
 export function cityLabel(value: string): string {
+  const near = parseNear(value);
+  if (near) return `${nearRadius(near)} ${near.unit}`;
   const { city, state } = splitCityValue(value);
   return state ? `${city}, ${usStateCode(state)}` : city;
 }
+
+// "Near me" is kept in the same string as the chosen city (so the lists, their keys and their memory need no new field): "near:<lat>,<lng>,<radius in km>,<mi|km>"
+// (the last part is only the unit the slider shows). Sent to the API as lat, lng and radius_km (the country's own filter is then not used for the city).
+const NEAR_PREFIX = "near:";
+export interface Near {
+  lat: number;
+  lng: number;
+  km: number;
+  unit: "mi" | "km";
+}
+export const KM_PER_MILE = 1.609344;
+export function nearValue({ lat, lng, km, unit }: Near): string {
+  return `${NEAR_PREFIX}${lat.toFixed(3)},${lng.toFixed(3)},${Math.round(km * 10) / 10},${unit}`;
+}
+export function parseNear(value: string): Near | null {
+  if (!value.startsWith(NEAR_PREFIX)) return null;
+  const [lat, lng, km, unit] = value.slice(NEAR_PREFIX.length).split(",");
+  const near = { lat: Number(lat), lng: Number(lng), km: Number(km), unit: unit === "mi" ? ("mi" as const) : ("km" as const) };
+  return [near.lat, near.lng, near.km].every(Number.isFinite) ? near : null;
+}
+/** The radius as the slider shows it: whole miles or whole km. */
+export const nearRadius = (near: Near) => Math.round(near.unit === "mi" ? near.km / KM_PER_MILE : near.km);
 
 /** Whether a picker row is the chosen city (letter case does not matter, as in the API's filter). */
 export function isChosenCity(option: Pick<FeedCity, "name" | "state">, chosen: string): boolean {

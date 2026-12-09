@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ALL_COUNTRIES, cityLabel, cityMatchesSearch, cityValue, countryName, fetchFeedCities, isChosenCity, type FeedCity, type FeedKind } from "@/lib/feed";
+import { ALL_COUNTRIES, cityLabel, cityMatchesSearch, cityValue, countryName, fetchFeedCities, isChosenCity, KM_PER_MILE, nearRadius, nearValue, parseNear, type FeedCity, type FeedKind } from "@/lib/feed";
 import { useLang } from "@/app/[lang]/components/lang-context";
 import { usePopupDismiss } from "@/app/[lang]/components/use-popup-dismiss";
 import { POPUP_GAP, POPUP_HEADING, POPUP_PANEL, POPUP_ROW, TICK } from "@/app/[lang]/components/popup";
@@ -57,6 +57,50 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
   const searchRef = useRef<HTMLInputElement>(null);
   const known = useRef(new Map<string, FeedCity[]>()); // the cities already asked for: "<page>|<country>"
 
+  // NEAR ME: the chosen "city" is then "near:lat,lng,km,unit" (lib/feed.ts). Miles in the United States (and for "all countries" when the browser's language is American), km elsewhere.
+  const near = parseNear(city);
+  const defaultUnit: "mi" | "km" = country === "US" || (country === "" && typeof navigator !== "undefined" && navigator.language === "en-US") ? "mi" : "km"; // before the position is known
+  const unit: "mi" | "km" = near ? near.unit : defaultUnit;
+  const [locating, setLocating] = useState<"idle" | "finding" | "blocked">("idle");
+  const [slider, setSlider] = useState(25); // in the unit shown; the list is asked again a moment after the slider stops
+  const [nearPlace, setNearPlace] = useState(""); // "Austin, TX": where the found position is, so a wrong one is noticed
+  const maxRadius = unit === "mi" ? 100 : 150;
+  useEffect(() => {
+    if (near) setSlider(nearRadius(near));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [city]);
+  useEffect(() => {
+    if (!near || slider === nearRadius(near)) return;
+    const timer = setTimeout(() => setCity(nearValue({ ...near, km: unit === "mi" ? slider * KM_PER_MILE : slider, unit })), 350);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slider]);
+  const toggleNear = () => {
+    if (near) return setCity(""); // tapping it again turns it off
+    if (!("geolocation" in navigator)) return setLocating("blocked");
+    setLocating("finding");
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        // Where the visitor really is decides the unit (miles in the United States, km elsewhere), not the country picked in the list.
+        let place: { name: string; country_code: string; state_code: string | null } | null = null;
+        try {
+          const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/city/nearest?lat=${latitude}&lng=${longitude}`);
+          if (response.ok) place = (await response.json()) as typeof place;
+        } catch {
+          // no name: the row just shows none, the unit follows the picked country
+        }
+        const miles = place ? place.country_code === "US" : defaultUnit === "mi";
+        setLocating("idle");
+        setSlider(miles ? 25 : 40);
+        setNearPlace(place ? (place.state_code ? `${place.name}, ${place.state_code}` : place.name) : "");
+        setCity(nearValue({ lat: latitude, lng: longitude, km: miles ? 25 * KM_PER_MILE : 40, unit: miles ? "mi" : "km" }));
+      },
+      () => setLocating("blocked"),
+      { enableHighAccuracy: false, timeout: 10_000, maximumAge: 300_000 },
+    );
+  };
+
   // Closes on a click outside it (that click does nothing else), or on Escape: components/use-popup-dismiss.ts.
   usePopupDismiss(open, rootRef, () => setOpen(false));
 
@@ -94,9 +138,9 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
 
   const bar = variant === "bar";
   const desktop = variant === "desktop";
-  const cityText = city ? cityLabel(city) : ""; // "Austin, TX" for a US city with a state (the chosen city also holds its state: see cityValue in lib/feed.ts)
+  const cityText = near ? `${t.nearMe} · ${cityLabel(city)}` : city ? cityLabel(city) : ""; // "Austin, TX" for a US city with a state (the chosen city also holds its state: see cityValue in lib/feed.ts)
   const label = cityText || country || (bar ? t.label : t.allShort); // the phone's bottom bar has room for a word that says what the pin is
-  const place = cityText || (country ? countryName(country, lang) : t.allCountriesLower);
+  const place = near ? t.nearMe : cityText || (country ? countryName(country, lang) : t.allCountriesLower);
 
   const words = countrySearch.trim().toLowerCase();
   const allCountries = [{ value: ALL_COUNTRIES, text: t.allCountries }, ...countries.map((code) => ({ value: code, text: countryName(code, lang) }))];
@@ -205,7 +249,42 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
             </>
           ) : (
             <>
-              <p className={`shrink-0 ${POPUP_HEADING}`}>{t.country}</p>
+              <p className={`shrink-0 ${POPUP_HEADING}`}>{t.nearMe}</p>
+              <button
+                type="button"
+                onClick={toggleNear}
+                aria-pressed={!!near}
+                aria-busy={locating === "finding"}
+                className="mx-4.5 mt-1.5 mb-1 flex h-11 shrink-0 cursor-pointer items-center justify-between border border-black px-3 text-left text-[15px] font-semibold"
+              >
+                {t.nearUse}
+                {locating === "finding" ? (
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round">
+                    <path d="M12 3a9 9 0 1 0 9 9" />
+                  </svg>
+                ) : (
+                  near && TICK
+                )}
+              </button>
+              {locating === "blocked" && !near && (
+                <p role="alert" className="mx-4.5 mb-1 text-[13px] leading-[1.4] text-red-600">
+                  {t.nearBlocked}
+                </p>
+              )}
+              {near && (
+                <div className="mx-4.5 mb-2 shrink-0">
+                  {nearPlace && <p className="truncate pb-1 text-[13px] text-[#636363]">{nearPlace}</p>}
+                  <div className="flex items-baseline justify-between pt-1 pb-1.5 text-[13px] text-[#636363]">
+                    {t.nearWithin}
+                    <b className="text-[15px] text-black">
+                      {slider} {unit}
+                    </b>
+                  </div>
+                  <input type="range" min={5} max={maxRadius} step={5} value={slider} onChange={(e) => setSlider(Number(e.target.value))} aria-label={t.nearWithin} className="w-full accent-black" />
+                  <p className="pt-1.5 text-[12px] leading-[1.4] text-[#636363]">{fill(kind === "services" ? t.nearHint : kind === "companies" ? t.nearHintCompanies : t.nearHintProducts, { radius: `${slider} ${unit}`, place: nearPlace || t.nearYourLocation })}</p>
+                </div>
+              )}
+              <p className={`shrink-0 ${POPUP_HEADING}`}>{t.orChoose}</p>
               <button
                 type="button"
                 onClick={() => setView("countries")}
