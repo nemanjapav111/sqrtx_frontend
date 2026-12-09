@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { idFromSegment, serviceSegment } from "@/lib/product-url";
-import { SITE_ORIGIN, getBusiness, getService } from "@/lib/public-site";
+import { getBusiness, getService } from "@/lib/public-site";
+import { businessPageUrl, seoMetadata, serviceSeo } from "@/lib/business-seo";
+import { getDictionary } from "../../../dictionaries";
 import { BusinessService } from "./business-service";
-import { asLocale, businessBase } from "@/lib/i18n";
+import { asLocale } from "@/lib/i18n";
 
 // A service's own page: sqrtx.co/<address>/service/<name>-<id>, the "See More" of the services' list. The same page as a product's
 // (item-detail/item-detail.tsx; the designs are the same) and the same address rules (lib/product-url.ts: the id at the end finds
@@ -14,7 +16,7 @@ export function generateStaticParams() {
   return [];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string; id: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string; id: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { lang: langPart, slug, id: segment } = await params;
   const lang = asLocale(langPart);
   const id = idFromSegment(segment);
@@ -23,12 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!business) return {};
   const service = await getService(id, business.user_id);
   if (!service || service.user_id !== business.user_id) return {};
-  return {
-    title: `${service.service_name} – ${business.company_name}`,
-    description: service.description.slice(0, 160),
-    // The service's one address, whichever form of it was asked for.
-    alternates: { canonical: `${SITE_ORIGIN}${businessBase(slug.toLowerCase(), lang)}/service/${serviceSegment(service.service_name, service.id)}` },
-  };
+  const { business: text } = await getDictionary(lang);
+  // The canonical address is the service's one address, whichever form of it was asked for.
+  const url = `${businessPageUrl(slug, lang)}/service/${serviceSegment(service.service_name, service.id)}`;
+  return seoMetadata(serviceSeo(business, service, text.seo), url, parent);
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ lang: string; slug: string; id: string }> }) {

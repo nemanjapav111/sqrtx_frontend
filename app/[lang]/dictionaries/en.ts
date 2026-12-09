@@ -247,6 +247,12 @@ export const en = {
       contactDescriptionPhone: "Contact {name}: call {phone}, email or send a message on sqrtx.",
       servicesTitle: "{name} services in {place}",
       servicesTitleNoPlace: "{name} services",
+      itemTitle: "{item} in {place}",
+      itemInPlace: "{item} from {name} in {place}.",
+      itemFrom: "{item} from {name}.",
+      serviceServing: "{item} from {name}, serving {towns}.",
+      serviceAndNearby: "{towns} and nearby",
+      serviceAllOf: "all of {state}",
     },
     readMore: "Read more",
     search: {

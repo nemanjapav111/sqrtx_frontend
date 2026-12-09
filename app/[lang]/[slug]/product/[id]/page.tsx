@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { idFromSegment, productSegment } from "@/lib/product-url";
-import { SITE_ORIGIN, getBusiness, getProduct } from "@/lib/public-site";
+import { getBusiness, getProduct } from "@/lib/public-site";
+import { businessPageUrl, productSeo, seoMetadata } from "@/lib/business-seo";
+import { getDictionary } from "../../../dictionaries";
 import { BusinessProduct } from "./business-product";
-import { asLocale, businessBase } from "@/lib/i18n";
+import { asLocale } from "@/lib/i18n";
 
 // A product's own page: sqrtx.co/<address>/product/<name>-<id> (lib/product-url.ts: the id at the end finds the product, the name is
 // for people and search engines; a bare id, or an old name after a rename, is redirected to the current address, so a product has
@@ -19,7 +21,7 @@ export function generateStaticParams() {
   return [];
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string; id: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string; id: string }> }, parent: ResolvingMetadata): Promise<Metadata> {
   const { lang: langPart, slug, id: segment } = await params;
   const lang = asLocale(langPart);
   const id = idFromSegment(segment);
@@ -28,12 +30,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   if (!business) return {};
   const product = await getProduct(id, business.user_id);
   if (!product || product.user_id !== business.user_id) return {};
-  return {
-    title: `${product.product_name} – ${business.company_name}`,
-    description: product.description.slice(0, 160),
-    // The product's one address, whichever form of it was asked for.
-    alternates: { canonical: `${SITE_ORIGIN}${businessBase(slug.toLowerCase(), lang)}/product/${productSegment(product.product_name, product.id)}` },
-  };
+  const { business: text } = await getDictionary(lang);
+  // The canonical address is the product's one address, whichever form of it was asked for.
+  const url = `${businessPageUrl(slug, lang)}/product/${productSegment(product.product_name, product.id)}`;
+  return seoMetadata(productSeo(business, product, text.seo), url, parent);
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ lang: string; slug: string; id: string }> }) {

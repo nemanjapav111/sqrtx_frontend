@@ -2,8 +2,8 @@
 // The sentences are in the dictionaries (business.seo). Search engines cut a long title or description, so both are built to fit.
 import type { Metadata, ResolvingMetadata } from "next";
 import { businessBase, fill, type Locale } from "@/lib/i18n";
-import { SITE_ORIGIN, type PublicBusiness } from "@/lib/public-site";
-import { usStateCode } from "@/lib/us-states";
+import { SITE_ORIGIN, type PublicBusiness, type PublicProduct, type PublicServiceDetail } from "@/lib/public-site";
+import { US_STATE_LIST, usStateCode } from "@/lib/us-states";
 
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 155;
@@ -84,6 +84,12 @@ interface SeoText {
   contactDescriptionPhone: string;
   servicesTitle: string;
   servicesTitleNoPlace: string;
+  itemTitle: string;
+  itemInPlace: string;
+  itemFrom: string;
+  serviceServing: string;
+  serviceAndNearby: string;
+  serviceAllOf: string;
 }
 
 export type SeoWords = { title: string; description: string };
@@ -155,6 +161,65 @@ export function servicesSeo(business: PublicBusiness, names: string[], text: Seo
     title: pageTitle(fill(text.servicesTitle, { name, place }), fill(text.servicesTitleNoPlace, { name }), place),
     description: shorten(`${firstFit(leads, DESCRIPTION_MAX - length(text.seeMore) - 1)} ${text.seeMore}`, DESCRIPTION_MAX),
   };
+}
+
+// A service's or a product's own page: "{item} in {city}, {state} | {business}". A title too long for that leaves the business's name out, so the
+// item and the town are what a search result shows.
+
+// The town to name for one item. Some businesses have only a state saved where the city goes ("Texas"): that is no town. ("New York" is both.)
+function townOf(business: PublicBusiness): string {
+  const city = clean(business.city ?? "");
+  const lower = city.toLowerCase();
+  const isState = lower !== "new york" && (lower === clean(business.state_province ?? "").toLowerCase() || (business.country_code === "US" && US_STATE_LIST.some((s) => s.name.toLowerCase() === lower)));
+  return isState ? "" : city;
+}
+
+function itemTitle(business: PublicBusiness, item: string, text: SeoText): string {
+  const name = clean(business.company_name);
+  if (!townOf(business)) return firstFit([`${item} | ${name}`, item], TITLE_MAX);
+  const lead = fill(text.itemTitle, { item, place: placeOf(business) });
+  return firstFit([`${lead} | ${name}`, lead], TITLE_MAX);
+}
+
+// The intro, then as much of what the business wrote about the item as there is room for (nothing if only a few words would fit).
+function withDetails(intro: string, details: string | null): string {
+  const parts = sentences(details);
+  const room = DESCRIPTION_MAX - length(intro) - 1;
+  if (parts.length === 0 || (room < 30 && length(parts[0]) > room)) return intro;
+  return `${intro} ${aboutStart(parts, room)}`;
+}
+
+const TOWNS_NAMED = 4;
+
+// Where a service is done: the whole states it covers, else the business's own town and a few of the cities the service lists.
+function serviceIntros(business: PublicBusiness, service: PublicServiceDetail, what: string, name: string, text: SeoText): string[] {
+  const states = (service.served_states ?? []).map((code) => fill(text.serviceAllOf, { state: US_STATE_LIST.find((s) => s.code === code)?.name ?? code }));
+  if (states.length > 0) return [fill(text.serviceServing, { item: what, name, towns: states.join(", ") })];
+  const cities = itemNames((service.served_cities ?? []).map((c) => c.name));
+  if (cities.length === 0) return [];
+  const towns = itemNames([townOf(business), ...cities]);
+  const most = Math.min(TOWNS_NAMED, towns.length);
+  return Array.from({ length: most }, (_, i) => {
+    const named = towns.slice(0, most - i).join(", ");
+    return fill(text.serviceServing, { item: what, name, towns: most - i < towns.length ? fill(text.serviceAndNearby, { towns: named }) : named });
+  });
+}
+
+function itemIntro(business: PublicBusiness, what: string, name: string, text: SeoText): string {
+  return townOf(business) ? fill(text.itemInPlace, { item: what, name, place: placeOf(business) }) : fill(text.itemFrom, { item: what, name });
+}
+
+export function serviceSeo(business: PublicBusiness, service: PublicServiceDetail, text: SeoText): SeoWords {
+  const name = clean(business.company_name);
+  const what = clean(service.service_name);
+  const intro = firstFit([...serviceIntros(business, service, what, name, text), itemIntro(business, what, name, text)], DESCRIPTION_MAX);
+  return { title: itemTitle(business, what, text), description: withDetails(shorten(intro, DESCRIPTION_MAX), service.description) };
+}
+
+export function productSeo(business: PublicBusiness, product: Pick<PublicProduct, "product_name" | "description">, text: SeoText): SeoWords {
+  const what = clean(product.product_name);
+  const intro = shorten(itemIntro(business, what, clean(business.company_name), text), DESCRIPTION_MAX);
+  return { title: itemTitle(business, what, text), description: withDetails(intro, product.description) };
 }
 
 // The complete address of one of a business's pages ("" is its own page).
