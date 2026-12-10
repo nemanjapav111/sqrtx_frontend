@@ -231,7 +231,7 @@ export const sr: Dictionary = {
       metaTitle: "O nama – sqrtx",
       metaDescription: "Šta je sqrtx.",
       heading: "O sqrtx-u",
-      body: "sqrtx je mesto gde firme pokazuju šta nude i gde ih ljudi pronalaze. Svaka firma dobija svoju stranicu na sqrtx.co/<njen naziv>, sa proizvodima i uslugama, kontakt podacima i načinom da joj se piše.\n\nOvde možete pregledati najnovije proizvode i usluge svih firmi, filtrirati ih po vrsti firme i po zemlji i posetiti stranicu same firme.\n\nKo stoji iza svega? Mali tim koji želi da dobre lokalne firme budu lako pronađene. Napišite firmi sa njene stranice Kontakt, ili nam recite šta bi sqrtx učinilo korisnijim za vas.",
+      body: "sqrtx je mesto gde firme pokazuju šta nude i gde ih ljudi pronalaze. Svaka firma dobija svoju stranicu na sqrtx.co/<njen naziv>, sa proizvodima i uslugama, kontakt podacima i načinom da joj se piše.\n\nOvde možete pregledati proizvode i usluge svih firmi, filtrirati ih po vrsti firme i po zemlji i posetiti stranicu same firme.\n\nKo stoji iza svega? Mali tim koji želi da dobre lokalne firme budu lako pronađene. Napišite firmi sa njene stranice Kontakt, ili nam recite šta bi sqrtx učinilo korisnijim za vas.",
       ownerTitle: "Imate firmu?",
     },
   },
