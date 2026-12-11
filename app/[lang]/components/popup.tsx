@@ -27,7 +27,7 @@ export const POPUP_ROW = "flex h-11 w-full shrink-0 cursor-pointer items-center 
 /** The row the arrow keys are on (the pointer does it by itself, see POPUP_ROW). */
 export const POPUP_ROW_ON = "bg-[#f3f4f6]";
 /** A heading above a group of rows. */
-export const POPUP_HEADING = "px-4.5 text-[13px] leading-[1.2] font-medium text-[#8f8f8f]";
+export const POPUP_HEADING = "px-4.5 text-[13px] leading-[1.2] font-medium text-[#6b6b6b]";
 /** A line of grey text in a list ("Loading cities…", "No matching category"). */
 export const POPUP_NOTE = "px-4.5 py-3 text-[14px] text-[#636363]";
 

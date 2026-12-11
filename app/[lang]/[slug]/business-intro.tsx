@@ -11,6 +11,7 @@ import { useBusinessText } from "./search-context";
 export interface BusinessIntroData {
   place: string; // "New York, NY"
   about: string | null;
+  name: string; // the business's name: said (not drawn) after "Read more", so the link says what it leads to
 }
 
 export default function BusinessIntro({ intro, slug }: { intro: BusinessIntroData; slug: string }) {
@@ -58,6 +59,7 @@ export default function BusinessIntro({ intro, slug }: { intro: BusinessIntroDat
           </p>
           <Link href={`${base}/about`} aria-hidden={cut === false} tabIndex={cut === false ? -1 : undefined} className={`w-fit text-[14px] leading-5 font-semibold underline ${linkClass}`}>
             {t.readMore}
+            <span className="sr-only"> {intro.name}</span>
           </Link>
         </>
       )}

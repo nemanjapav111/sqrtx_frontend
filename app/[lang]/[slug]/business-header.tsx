@@ -83,7 +83,7 @@ export default function BusinessHeader({ business, slug, lang, categoryName, bac
               {business.company_name}
             </p>
             {categoryName && (
-              <p title={categoryName} className="line-clamp-1 text-[13px] leading-[1.2] font-medium text-[#8f8f8f] wrap-break-word">
+              <p title={categoryName} className="line-clamp-1 text-[13px] leading-[1.2] font-medium text-[#6b6b6b] wrap-break-word">
                 {categoryName}
               </p>
             )}

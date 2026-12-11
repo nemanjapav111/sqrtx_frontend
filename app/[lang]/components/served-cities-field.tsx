@@ -89,7 +89,7 @@ export default function ServedCitiesField({
   if (!ready || !place) {
     return (
       <FieldShell id={id} label={t.cities} invalid={false} hint={"\u00a0"}>
-        <input id={id} name="servedCities" type="text" value="" readOnly disabled aria-busy placeholder={t.citiesPlaceholder} className="h-4.75 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[14px] placeholder:text-[#9ca3af]" />
+        <input id={id} name="servedCities" type="text" value="" readOnly disabled aria-busy placeholder={t.citiesPlaceholder} className="h-4.75 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[14px] placeholder:text-[#6b7280]" />
       </FieldShell>
     );
   }
@@ -211,7 +211,7 @@ export default function ServedCitiesField({
           setOpen(false);
           setQuery("");
         }}
-        className="h-4.75 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[14px] placeholder:text-[#9ca3af]"
+        className="h-4.75 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[14px] placeholder:text-[#6b7280]"
       />
     </FieldShell>
   );

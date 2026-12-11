@@ -194,7 +194,7 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete="off"
-        className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#8f8f8f] md:text-[15px] [&::-webkit-search-cancel-button]:hidden"
+        className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#6b6b6b] md:text-[15px] [&::-webkit-search-cancel-button]:hidden"
       />
     </label>
   );
@@ -252,7 +252,7 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
         >
           {view === "countries" ? (
             <>
-              <button type="button" onClick={() => setView("main")} className="flex h-10 shrink-0 cursor-pointer items-center gap-2 px-4.5 text-[13px] font-medium text-[#8f8f8f]">
+              <button type="button" onClick={() => setView("main")} className="flex h-10 shrink-0 cursor-pointer items-center gap-2 px-4.5 text-[13px] font-medium text-[#6b6b6b]">
                 <svg aria-hidden viewBox="0 0 24 24" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M19 12H5M11 6l-6 6 6 6" />
                 </svg>
@@ -358,7 +358,7 @@ export default function LocationPicker({ variant, className = "" }: { variant: "
                         className={`${ROW} ${isChosenCity(option, city) ? "font-semibold" : ""}`}
                       >
                         <span className="min-w-0 truncate">{cityLabel(cityValue(option))}</span>
-                        {isChosenCity(option, city) ? TICK : <span className="text-[13px] font-normal text-[#8f8f8f]">{option.count}</span>}
+                        {isChosenCity(option, city) ? TICK : <span className="text-[13px] font-normal text-[#6b6b6b]">{option.count}</span>}
                       </button>
                     ))}
                     {cities === null && !failed && <p className="px-4.5 py-3 text-[14px] text-[#636363]">{t.loadingCities}</p>}

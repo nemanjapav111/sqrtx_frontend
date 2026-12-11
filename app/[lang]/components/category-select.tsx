@@ -267,7 +267,7 @@ export default function CategorySelect({
           justFocused.current = false;
         }}
         onBlur={handleBlur}
-        className={`h-4.75 min-w-0 flex-1 cursor-pointer bg-transparent pr-6 outline-none placeholder:text-[#9ca3af] ${
+        className={`h-4.75 min-w-0 flex-1 cursor-pointer bg-transparent pr-6 outline-none placeholder:text-[#6b7280] ${
           smallPlaceholder ? "placeholder:text-[14px]" : ""
         }`}
       />

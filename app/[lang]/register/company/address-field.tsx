@@ -225,7 +225,7 @@ export default function AddressField({
               </li>
             ))}
             {/* Google's rules ask for this credit next to address suggestions. */}
-            <li aria-hidden className="px-4.5 pt-1 text-[11px] text-[#8f8f8f]">
+            <li aria-hidden className="px-4.5 pt-1 text-[11px] text-[#6b6b6b]">
               {t.poweredBy}
             </li>
           </ul>

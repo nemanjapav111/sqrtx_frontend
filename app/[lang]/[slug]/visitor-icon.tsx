@@ -181,7 +181,7 @@ export default function VisitorIcon({ light = false, businessLink = false }: { l
   const languageRow = languageOffered && (
     <MenuRow onClick={() => setView("language")}>
       <span>{t.language}</span>
-      <span className="text-[14px] text-[#8f8f8f]">{LANGUAGE_NAMES[lang]}</span>
+      <span className="text-[14px] text-[#6b6b6b]">{LANGUAGE_NAMES[lang]}</span>
     </MenuRow>
   );
 

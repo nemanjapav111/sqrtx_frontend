@@ -6,7 +6,6 @@ import { useCommonText, useLang } from "@/app/[lang]/components/lang-context";
 import PlaceholderPicture from "@/app/[lang]/components/placeholder-picture";
 import { formatServicePrice } from "@/lib/price";
 import { servicePath } from "@/lib/product-url";
-import { fill } from "@/lib/i18n";
 import { fetchServicesPage, type PublicServiceRow, type PublicServicesPage } from "@/lib/public-services";
 import FitText from "@/app/[lang]/components/fit-text";
 import { useArrivalPop } from "./business-content";
@@ -216,10 +215,11 @@ export default function ServiceList({ initial, userId, slug, currency, intro }: 
                   {/* After the text on every size; from 700px the text's box takes all the room that is left, so the link ends at the photo's bottom edge. */}
                   <Link
                     href={href}
-                    aria-label={fill(text.services.seeMoreFor, { name: service.service_name })}
                     className="mt-1.5 w-fit shrink-0 border-b-[1.5px] border-black pb-1 text-[16px] leading-[1.21] font-bold text-black @min-[700px]:mt-0"
                   >
                     {text.services.seeMore}
+                    {/* The words a screen reader and a crawler need ("See more" alone says nothing out of its row); not drawn. */}
+                    <span className="sr-only"> {service.service_name}</span>
                   </Link>
                 </div>
               </li>

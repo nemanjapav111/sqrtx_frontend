@@ -8,7 +8,6 @@ import { CompanyLine } from "@/app/[lang]/components/company-line";
 import { useCommonText } from "@/app/[lang]/components/lang-context";
 import PlaceholderPicture from "@/app/[lang]/components/placeholder-picture";
 import { fetchFeedServicesPage, reportSearchClick, type FeedCategory, type FeedServiceItem, type FeedServicesPage } from "@/lib/feed";
-import { fill } from "@/lib/i18n";
 import { formatServicePrice } from "@/lib/price";
 import { marketServicePath } from "@/lib/product-url";
 import FitText from "@/app/[lang]/components/fit-text";
@@ -235,10 +234,11 @@ export default function HomeServices({ initial, initialCountry }: { initial: Fee
                   <Link
                     href={href}
                     onClick={() => reportSearchClick(view.searchId, service.id, index)}
-                    aria-label={fill(text.services.seeMoreFor, { name: service.service_name })}
                     className="mt-1.5 w-fit shrink-0 border-b-[1.5px] border-black pb-1 text-[16px] leading-[1.21] font-bold text-black @min-[700px]:mt-0"
                   >
                     {text.services.seeMore}
+                    {/* The words a screen reader and a crawler need ("See more" alone says nothing out of its row); not drawn. */}
+                    <span className="sr-only"> {service.service_name}</span>
                   </Link>
                 </div>
               </li>

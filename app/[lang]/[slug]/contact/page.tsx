@@ -88,7 +88,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             )}
             {social.length > 0 && (
               <div className="flex items-center justify-between gap-4 border-b border-[#e5e7eb] py-4.5">
-                <span className="text-[13px] leading-[1.2] font-medium text-[#8f8f8f]">{details.follow}</span>
+                <span className="text-[13px] leading-[1.2] font-medium text-[#6b6b6b]">{details.follow}</span>
                 <div className="flex items-center gap-2">
                   {social.map((item) => (
                     <a
@@ -140,7 +140,7 @@ function Row({
   const content = (
     <>
       <span className="min-w-0">
-        <span className="block text-[13px] leading-[1.2] font-medium text-[#8f8f8f]">{label}</span>
+        <span className="block text-[13px] leading-[1.2] font-medium text-[#6b6b6b]">{label}</span>
         <span className={`mt-1.5 block text-[16px] leading-[1.3] text-black ${breakAnywhere ? "wrap-anywhere" : ""}`}>
           {children}
         </span>

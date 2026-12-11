@@ -39,7 +39,7 @@ export default async function BusinessHome({ params }: { params: Promise<{ lang:
   // Where the business is and the start of what it says about itself, above the first list (the opening page only).
   // ("New York, New York" is just "New York".)
   const state = business.state_province && business.state_province.toLowerCase() !== business.city.toLowerCase() ? business.state_province : null;
-  const intro = { place: [business.city, state].filter(Boolean).join(", "), about: business.about_company };
+  const intro = { place: [business.city, state].filter(Boolean).join(", "), about: business.about_company, name: business.company_name };
 
   const seo = await pageSeo(business, lang);
   const jsonLd = <BusinessJsonLd business={business} slug={slug} lang={asLocale(lang)} description={seo.words.description} services={seo.services} servicesLabel={seo.servicesLabel} />;

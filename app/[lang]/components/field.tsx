@@ -126,7 +126,7 @@ export default function Field({
         onBlur={onBlur}
         aria-invalid={invalid}
         aria-describedby={hint ? `${id}-hint` : undefined}
-        className="h-4.75 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#8f8f8f]"
+        className="h-4.75 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[#6b6b6b]"
       />
       {trailing}
       {isPassword && (

@@ -79,7 +79,7 @@ export default function ContactForm({ userId, text }: { userId: string; text: Co
   }
 
   // The labels are the same small grey ones as the details above (sentence case), the typed text is 16px like their values.
-  const label = "text-[13px] leading-[1.2] font-medium text-[#8f8f8f]";
+  const label = "text-[13px] leading-[1.2] font-medium text-[#6b6b6b]";
   const star = <span className="hidden @min-[1030px]:inline">*</span>;
 
   return (
@@ -154,7 +154,7 @@ export default function ContactForm({ userId, text }: { userId: string; text: Co
       </button>
 
       {/* Under the button: a line about the visitor's details (owner's wording, 2026-10-07), centered on a phone and a tablet like the button. */}
-      <p className="mt-3 text-center text-[13px] leading-[1.3] text-[#8f8f8f] @min-[1030px]:text-left">{text.privacy}</p>
+      <p className="mt-3 text-center text-[13px] leading-[1.3] text-[#6b6b6b] @min-[1030px]:text-left">{text.privacy}</p>
 
       {/* Under that: what happened. aria-live so it is read out when it appears. */}
       <div aria-live="polite" className="min-h-6 pt-3 text-center text-[14px] @min-[1030px]:text-left">

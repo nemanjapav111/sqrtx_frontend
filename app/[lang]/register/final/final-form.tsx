@@ -151,7 +151,7 @@ export default function FinalForm({
               placeholder={text.aboutPlaceholder}
               value={about}
               onChange={(e) => setAbout(e.target.value)}
-              className={`field-sizing-content min-h-45 w-full resize-none border p-2 text-[16px] text-[#111] outline-none placeholder:text-[#8f8f8f] focus:shadow-[0_0_0_1px_black] ${
+              className={`field-sizing-content min-h-45 w-full resize-none border p-2 text-[16px] text-[#111] outline-none placeholder:text-[#6b6b6b] focus:shadow-[0_0_0_1px_black] ${
                 aboutInvalid ? "border-red-600 focus:shadow-[0_0_0_1px_#dc2626]" : "border-black"
               }`}
             />

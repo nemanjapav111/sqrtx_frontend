@@ -246,7 +246,7 @@ function ProductsListInBrowser({ text }: { text: Dictionary["account"]["products
               autoComplete="off"
               value={typed}
               onChange={(e) => setTyped(e.target.value)}
-              className="h-11 w-full border border-black px-2 text-[16px] outline-none placeholder:text-[#8f8f8f] focus:shadow-[0_0_0_1px_black]"
+              className="h-11 w-full border border-black px-2 text-[16px] outline-none placeholder:text-[#6b6b6b] focus:shadow-[0_0_0_1px_black]"
             />
           )}
           <div className="flex items-center justify-between gap-3">

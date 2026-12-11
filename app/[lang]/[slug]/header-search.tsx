@@ -95,7 +95,7 @@ export default function HeaderSearch({ variant, servicesPath }: { variant: "bar"
   };
   const clearButton =
     query !== "" ? (
-      <button type="button" onClick={clear} aria-label={text.search.clear} className="flex size-8 shrink-0 cursor-pointer items-center justify-center text-[#8f8f8f]">
+      <button type="button" onClick={clear} aria-label={text.search.clear} className="flex size-8 shrink-0 cursor-pointer items-center justify-center text-[#6b6b6b]">
         <svg aria-hidden viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
           <path d="M6 6l12 12M18 6 6 18" />
         </svg>
@@ -158,7 +158,7 @@ export default function HeaderSearch({ variant, servicesPath }: { variant: "bar"
         value={query}
         onChange={(e) => type(e.target.value)}
         autoComplete="off"
-        className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#8f8f8f] [&::-webkit-search-cancel-button]:hidden"
+        className="h-full min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#6b6b6b] [&::-webkit-search-cancel-button]:hidden"
       />
       {clearButton}
     </form>
