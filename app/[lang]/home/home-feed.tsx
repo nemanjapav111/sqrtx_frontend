@@ -205,7 +205,7 @@ export default function HomeFeed({ initial, initialCountry }: { initial: FeedPag
                       avif={product.image.card.avif}
                       avif3x={product.image.card3x?.avif}
                       webp={product.image.card.webp}
-                      alt={product.product_name}
+                      alt={`${product.product_name} - ${product.company_name}`}
                       // The first few are on screen at once: load them at once. The rest wait until they come near.
                       loading={index < 3 ? "eager" : "lazy"}
                       priority={index === 0 && !view.fresh} // the page's very first picture: fetched before everything else (placeholder-picture.tsx)

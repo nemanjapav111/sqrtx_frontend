@@ -27,12 +27,12 @@ const PRODUCTS: { key: keyof DemoText["products"]; price: string; pic: string }[
 ];
 
 // One card's picture: the grey card with its padding, and in it the picture on white (a square, 400 x 400: the furniture whole on a white background), like the product pictures of a real page.
-function CardPicture({ pic }: { pic: string }) {
+function CardPicture({ pic, alt }: { pic: string; alt: string }) {
   return (
     <div className="aspect-square bg-[#f9f9f9] p-[8%]">
       <picture>
         <source srcSet={`/landing/${pic}.avif`} type="image/avif" />
-        <img src={`/landing/${pic}.webp`} alt="" width={400} height={400} loading="eager" decoding="async" draggable={false} className="size-full object-contain" />
+        <img src={`/landing/${pic}.webp`} alt={alt} width={400} height={400} loading="eager" decoding="async" draggable={false} className="size-full object-contain" />
       </picture>
     </div>
   );
@@ -55,23 +55,23 @@ const EXAMPLES = {
 
 type Example = keyof typeof EXAMPLES;
 
-function LogoPicture({ pic }: { pic: string }) {
+function LogoPicture({ pic, alt }: { pic: string; alt: string }) {
   return (
     <picture className="shrink-0">
       <source srcSet={`/landing/${pic}.avif`} type="image/avif" />
-      <img src={`/landing/${pic}.webp`} alt="" width={240} height={240} loading="eager" decoding="async" draggable={false} className="size-12" />
+      <img src={`/landing/${pic}.webp`} alt={alt} width={240} height={240} loading="eager" decoding="async" draggable={false} className="size-12" />
     </picture>
   );
 }
 
 // A service's photo: 480 x 300 (about 2.9x the 166px it takes here), a cover photo that fills its box.
-function ServicePicture({ pic }: { pic?: string }) {
+function ServicePicture({ pic, alt }: { pic?: string; alt: string }) {
   return (
     <div className="h-full overflow-hidden bg-[#f3f4f6] md:aspect-[8/5] md:h-auto">
       {pic && (
         <picture>
           <source srcSet={`/landing/${pic}.avif`} type="image/avif" />
-          <img src={`/landing/${pic}.webp`} alt="" width={480} height={300} loading="eager" decoding="async" draggable={false} className="size-full min-h-20 object-cover" />
+          <img src={`/landing/${pic}.webp`} alt={alt} width={480} height={300} loading="eager" decoding="async" draggable={false} className="size-full min-h-20 object-cover" />
         </picture>
       )}
     </div>
@@ -130,7 +130,7 @@ function ExampleWindow({ example, text }: { example: Example; text: DemoText }) 
             (16px, semibold) with the kind of business under it (13px, grey), the links (15px, medium), the search (a magnifier and a field with a line under it)),
             at the size this small window has room for. */}
         <div className="flex h-17.25 items-center gap-2 border-b border-[#e5e7eb] px-3">
-          <LogoPicture pic={biz.logo} />
+          <LogoPicture pic={biz.logo} alt={`${biz.name} logo`} />
           <div className="shrink-0 leading-tight">
             <p className="text-[13px] font-semibold whitespace-nowrap">{biz.name}</p>
             <p className="mt-0.5 text-[11px] font-medium text-[#6b7280]">{kind}</p>
@@ -162,7 +162,7 @@ function ExampleWindow({ example, text }: { example: Example; text: DemoText }) 
               {PRODUCTS.map((product, index) => (
                 <div key={product.key} className={index > 3 ? "hidden md:block" : ""}>
                   <div className="shadow-[0_2px_2px_rgba(0,0,0,0.22)]">
-                    <CardPicture pic={product.pic} />
+                    <CardPicture pic={product.pic} alt={text.products[product.key]} />
                   </div>
                   <p className="mt-1.5 text-[11px]">{text.products[product.key]}</p>
                   <p className="text-[11px] font-bold">{product.price}</p>
@@ -173,7 +173,7 @@ function ExampleWindow({ example, text }: { example: Example; text: DemoText }) 
             <ul className="flex flex-col">
               {SERVICES.map((service, index) => (
                 <li key={service.key} className={`grid grid-cols-[42fr_58fr] gap-3 py-2.5 first:pt-0 md:grid-cols-[36fr_64fr] ${index > 0 ? "border-t border-[#e5e7eb]" : ""} ${index > 1 ? "min-[1120px]:hidden" : ""}`}>
-                  <ServicePicture pic={service.pic} />
+                  <ServicePicture pic={service.pic} alt={text.services[service.key].name} />
                   <div className="flex min-w-0 flex-col gap-1">
                     <p className="line-clamp-2 text-[13px] leading-tight font-bold md:line-clamp-1">{text.services[service.key].name}</p>
                     <p className="text-[12px] leading-tight font-semibold">{text.services[service.key].price}</p>

@@ -274,7 +274,7 @@ export default function PlaceholderPicture({
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={preview}
-                      alt=""
+                      alt={alt}
                       className={`absolute inset-0 size-full ${imgClassName.includes("object-cover") ? "object-cover" : ""}`}
                       style={{ filter: `blur(clamp(1px, 1.4cqw, ${blurPx}px))`, transform: "scale(1.02)" }}
                     />
@@ -282,7 +282,7 @@ export default function PlaceholderPicture({
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={preview}
-                    alt=""
+                    alt={alt}
                     className={`${previewSize ? `size-full ${imgClassName.includes("object-cover") ? "object-cover" : ""}` : imgClassName} ${previewSize ? "relative" : ""}`}
                     style={{ filter: `blur(clamp(1px, 1.4cqw, ${blurPx}px))`, ...(previewSize ? null : { clipPath: "inset(0)" }) }}
                   />
@@ -295,7 +295,7 @@ export default function PlaceholderPicture({
                 <img
                   ref={posterImg}
                   src={poster.webp}
-                  alt=""
+                  alt={alt}
                   onLoad={posterReady}
                   // With a preview under it the poster fades in over it (opacity 0 until it is decoded); without one it is simply drawn.
                   className={`${imgClassName} ${preview ? `transition-opacity ease-out motion-reduce:transition-none ${posterLoaded ? "opacity-100" : "opacity-0"}` : ""}`}

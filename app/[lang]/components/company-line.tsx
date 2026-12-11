@@ -19,7 +19,7 @@ export function CompanyLine({ slug, name, city, logo }: { slug: string; name: st
         <PlaceholderPicture
           avif={logo.avif}
           webp={logo.webp}
-          alt=""
+          alt={`${name} logo`}
           placeholder={logo.placeholder}
           className="h-(--sh) w-(--sw) shrink-0 min-[1120px]:h-(--bh) min-[1120px]:w-(--bw)"
           style={{ "--sw": `${small.width}px`, "--sh": `${small.height}px`, "--bw": `${big.width}px`, "--bh": `${big.height}px` } as React.CSSProperties}

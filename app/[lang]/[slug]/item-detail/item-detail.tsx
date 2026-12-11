@@ -268,7 +268,7 @@ export default function ItemDetail({
                         avif={image.urls.detail.avif}
                         avif3x={image.urls.detail3x?.avif}
                         webp={image.urls.detail.webp}
-                        alt={i === selected ? item.name : ""}
+                        alt={item.name}
                         loading={i === selected ? "eager" : "lazy"}
                         priority={i === 0 && selected === 0} // the page's very first picture: fetched before everything else (placeholder-picture.tsx)
                         instant={i === 0} // the page's first photo: not hidden until the scripts have run (placeholder-picture.tsx), so a visitor arriving from Google or a shared link sees it as soon as it is decoded; the other photos keep their fade
@@ -346,7 +346,7 @@ export default function ItemDetail({
                       // The small square (270 px); a photo saved before it existed has the card picture instead.
                       avif={(image.urls.thumb ?? image.urls.card ?? image.urls.detail).avif}
                       webp={(image.urls.thumb ?? image.urls.card ?? image.urls.detail).webp}
-                      alt=""
+                      alt={item.name}
                       loading="lazy"
                       placeholder={image.placeholder}
                       className="size-full"
@@ -437,7 +437,7 @@ export default function ItemDetail({
               <picture key={image.id}>
                 <source srcSet={avifSourceSet(image.urls.detail.avif, image.urls.detail3x?.avif)} type="image/avif" />
                 {/* Once it has loaded it counts as seen: choosing it then swaps it in at once instead of fading it in over its small version. */}
-                <img src={image.urls.detail.webp} alt="" onLoad={() => markSeen(image.urls.detail.webp)} />
+                <img src={image.urls.detail.webp} alt={item.name} onLoad={() => markSeen(image.urls.detail.webp)} />
               </picture>
             ),
         )}
@@ -445,7 +445,7 @@ export default function ItemDetail({
         {fullWarm !== null && images[fullWarm] && (
           <picture key={`full-${images[fullWarm].id}`}>
             <source srcSet={images[fullWarm].urls.full.avif} type="image/avif" />
-            <img src={images[fullWarm].urls.full.webp} alt="" onLoad={() => markSeen(images[fullWarm].urls.full.webp)} />
+            <img src={images[fullWarm].urls.full.webp} alt={item.name} onLoad={() => markSeen(images[fullWarm].urls.full.webp)} />
           </picture>
         )}
       </div>

@@ -278,7 +278,7 @@ function ServicesListInBrowser({ text }: { text: Dictionary["account"]["services
                         <PlaceholderPicture
                           avif={(image.urls.thumb ?? image.urls.detail).avif}
                           webp={(image.urls.thumb ?? image.urls.detail).webp}
-                          alt=""
+                          alt={service.service_name}
                           placeholder={image.placeholder}
                           loading={index < 8 ? "eager" : "lazy"}
                           className="size-full"

@@ -116,7 +116,7 @@ export default function LogoPicker({
           // eslint-disable-next-line @next/next/no-img-element -- a local preview, not a site image
           <img
             src={previewUrl}
-            alt=""
+            alt={text.chosenAlt}
             onLoad={(e) => setLoaded({ url: previewUrl, width: e.currentTarget.naturalWidth, height: e.currentTarget.naturalHeight })}
             onError={() => setBroken(previewUrl)}
             className="hidden"

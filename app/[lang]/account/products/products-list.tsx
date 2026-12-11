@@ -278,7 +278,7 @@ function ProductsListInBrowser({ text }: { text: Dictionary["account"]["products
                         <PlaceholderPicture
                           avif={image.urls.thumb?.avif ?? image.urls.card.avif}
                           webp={image.urls.thumb?.webp ?? image.urls.card.webp}
-                          alt=""
+                          alt={product.product_name}
                           placeholder={image.placeholder}
                           loading={index < 8 ? "eager" : "lazy"}
                           className="size-full"

@@ -189,7 +189,7 @@ export default function ServiceList({ initial, userId, slug, currency, intro }: 
                         avif={service.image.detail.avif}
                         avif3x={service.image.detail3x?.avif}
                         webp={service.image.detail.webp}
-                        alt=""
+                        alt={service.service_name}
                         // The first rows are on screen at once: load them at once. The rest wait until they come near.
                         loading={index < 2 ? "eager" : "lazy"}
                         priority={index === 0} // the page's very first picture: fetched before everything else (placeholder-picture.tsx)

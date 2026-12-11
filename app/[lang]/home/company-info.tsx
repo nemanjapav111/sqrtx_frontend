@@ -42,11 +42,11 @@ export default function CompanyInfo({
       className={`flex items-center gap-3.25 ${card ? "w-full" : "w-fit max-w-full"} ${className}`}
     >
       <span className="flex h-17 shrink-0 items-center justify-start">
-        {logo && size && <PlaceholderPicture avif={logo.avif} webp={logo.webp} alt="" placeholder={logo.placeholder} className="shrink-0" style={size} />}
+        {logo && size && <PlaceholderPicture avif={logo.avif} webp={logo.webp} alt={`${name} logo`} placeholder={logo.placeholder} className="shrink-0" style={size} />}
         {logo && !size && (
           <picture className="contents">
             <source srcSet={logo.avif} type="image/avif" />
-            <img src={logo.webp} alt="" className={LOGO_ROW_FIT_CLASS} />
+            <img src={logo.webp} alt={`${name} logo`} className={LOGO_ROW_FIT_CLASS} />
           </picture>
         )}
       </span>

@@ -78,7 +78,7 @@ export function PhotoChip() {
   return (
     <span className="flex h-8 shrink-0 items-center gap-2 bg-[#f3f4f6] pr-2 text-[14px] leading-none font-medium text-black">
       {/* eslint-disable-next-line @next/next/no-img-element -- the browser's own address of the picked file: nothing to optimise */}
-      <img src={photo.url} alt="" className="size-8 object-cover" />
+      <img src={photo.url} alt={text.photo.chip} className="size-8 object-cover" />
       {text.photo.chip}
       <button type="button" onClick={clearPhoto} aria-label={text.photo.remove} className="flex size-5 cursor-pointer items-center justify-center">
         <svg aria-hidden viewBox="0 0 24 24" className="size-3" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">

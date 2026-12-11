@@ -181,7 +181,7 @@ export default function PhotoViewer({
         {neighbours.map((other) => (
           <picture key={other.id}>
             <source srcSet={other.urls.full.avif} type="image/avif" />
-            <img src={other.urls.full.webp} alt="" onLoad={() => markSeen(other.urls.full.webp)} />
+            <img src={other.urls.full.webp} alt={name} onLoad={() => markSeen(other.urls.full.webp)} />
           </picture>
         ))}
       </div>
