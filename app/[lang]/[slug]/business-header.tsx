@@ -78,9 +78,10 @@ export default function BusinessHeader({ business, slug, lang, categoryName, bac
           <div className="flex min-w-0 flex-1 flex-col gap-2.5 py-2 min-[1120px]:w-45 min-[1120px]:flex-none">
             {/* line-clamp: a long name or category is cut with "…" (the whole text is the tooltip) instead of growing the
                 bar, which stays on screen while the page scrolls: at most 2 x 19px + 10px + 16px, inside the 68px row. */}
-            <h1 title={business.company_name} className="line-clamp-2 text-[16px] leading-[1.2] font-semibold wrap-break-word">
+            {/* Not an h1: the page's own h1 is in the page (the business name on its opening, services, about and contact pages, the item's name on an item's page), so there is only ever one. */}
+            <p title={business.company_name} className="line-clamp-2 tracking-[-0.022em] text-[16px] leading-[1.2] font-semibold wrap-break-word">
               {business.company_name}
-            </h1>
+            </p>
             {categoryName && (
               <p title={categoryName} className="line-clamp-1 text-[13px] leading-[1.2] font-medium text-[#8f8f8f] wrap-break-word">
                 {categoryName}

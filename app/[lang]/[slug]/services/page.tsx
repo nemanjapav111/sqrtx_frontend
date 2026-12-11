@@ -26,5 +26,10 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
   if (business.provides === "services") permanentRedirect(businessBase(slug.toLowerCase(), asLocale(langPart)));
 
   const initial = await getServicesPage(business.user_id);
-  return <ServiceList initial={initial} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} />;
+  return (
+    <>
+      <h1 className="sr-only">{business.company_name}</h1>
+      <ServiceList initial={initial} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} />
+    </>
+  );
 }

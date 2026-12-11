@@ -153,8 +153,8 @@ export const sr: Dictionary = {
     },
   },
   home: {
-    metaTitle: "sqrtx",
-    metaDescription: "Pronađite proizvode firmi u svojoj blizini.",
+    metaTitle: "sqrtx – pronađite firme, proizvode i usluge u blizini",
+    metaDescription: "Pretražite rečima ili fotografijom i pronađite proizvode i usluge pravih firmi u svojoj blizini, svaka sa sopstvenom stranicom, fotografijama i kontaktom.",
     pages: { label: "Stranice", products: "Proizvodi", services: "Usluge", companies: "Firme", about: "O nama" },
     search: {
       products: "Pretraži proizvode",
@@ -183,8 +183,8 @@ export const sr: Dictionary = {
       failed: "Nismo uspeli da učitamo proizvode. Pokušajte ponovo.",
     },
     services: {
-      metaTitle: "Usluge – sqrtx",
-      metaDescription: "Pronađite usluge firmi u svojoj blizini.",
+      metaTitle: "Pronađite usluge lokalnih firmi – sqrtx",
+      metaDescription: "Pretražite usluge pravih lokalnih firmi rečima ili fotografijom, pa na stranici svake firme pogledajte fotografije, cene i kontakt.",
       photoEmpty: "Nijedna usluga ne liči na vašu fotografiju.",
       searchEmpty: "Nijedna usluga ne odgovara vašoj pretrazi.",
       empty: "Još nema usluga.",
@@ -193,8 +193,8 @@ export const sr: Dictionary = {
       seeMoreFor: "Pogledajte više: {name}",
     },
     companies: {
-      metaTitle: "Firme – sqrtx",
-      metaDescription: "Pronađite firme u svojoj blizini.",
+      metaTitle: "Pronađite lokalne firme u blizini – sqrtx",
+      metaDescription: "Pregledajte prave lokalne firme u svojoj blizini. Svaka ima sopstvenu stranicu sa proizvodima ili uslugama, fotografijama i kontaktom.",
       searchEmpty: "Nijedna firma ne odgovara vašoj pretrazi.",
       empty: "Još nema firmi.",
       failed: "Nismo uspeli da učitamo firme. Pokušajte ponovo.",
@@ -228,8 +228,8 @@ export const sr: Dictionary = {
       current: "Lokacija: {place}",
     },
     about: {
-      metaTitle: "O nama – sqrtx",
-      metaDescription: "Šta je sqrtx.",
+      metaTitle: "O sqrtx-u – pronađite firme rečima ili fotografijom",
+      metaDescription: "sqrtx je mesto gde se pronalaze prave firme. Pretražite proizvode i usluge rečima ili fotografijom i pogledajte stranicu svake firme sa fotografijama i kontaktom.",
       heading: "O sqrtx-u",
       body: "sqrtx je mesto gde firme pokazuju šta nude i gde ih ljudi pronalaze. Svaka firma dobija svoju stranicu na sqrtx.co/<njen naziv>, sa proizvodima i uslugama, kontakt podacima i načinom da joj se piše.\n\nOvde možete pregledati proizvode i usluge svih firmi, filtrirati ih po vrsti firme i po zemlji i posetiti stranicu same firme.\n\nKo stoji iza svega? Mali tim koji želi da dobre lokalne firme budu lako pronađene. Napišite firmi sa njene stranice Kontakt, ili nam recite šta bi sqrtx učinilo korisnijim za vas.",
       ownerTitle: "Imate firmu?",

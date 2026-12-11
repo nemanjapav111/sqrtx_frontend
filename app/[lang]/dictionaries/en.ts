@@ -154,7 +154,7 @@ export const en = {
   },
   home: {
     metaTitle: "sqrtx – find businesses, products and services near you",
-    metaDescription: "Search by words or by photo to find products and services from real businesses near you.",
+    metaDescription: "Search by words or by photo to find products and services from real businesses near you, each with its own page, photos and contact details.",
     pages: { label: "Pages", products: "Products", services: "Services", companies: "Companies", about: "About" },
     search: {
       products: "Search products",
@@ -183,8 +183,8 @@ export const en = {
       failed: "We couldn't load the products. Please try again.",
     },
     services: {
-      metaTitle: "Services – sqrtx",
-      metaDescription: "Find services from businesses near you.",
+      metaTitle: "Find services from local businesses – sqrtx",
+      metaDescription: "Search services from real local businesses by words or by photo, then see photos, prices and contact details on each business's own page.",
       photoEmpty: "No services look like your photo.",
       searchEmpty: "No services match your search.",
       empty: "No services yet.",
@@ -193,8 +193,8 @@ export const en = {
       seeMoreFor: "See more: {name}",
     },
     companies: {
-      metaTitle: "Companies – sqrtx",
-      metaDescription: "Find businesses near you.",
+      metaTitle: "Find local businesses near you – sqrtx",
+      metaDescription: "Browse real local businesses near you. Each has its own page with products or services, photos and contact details. Search by words or by photo.",
       searchEmpty: "No companies match your search.",
       empty: "No companies yet.",
       failed: "We couldn't load the companies. Please try again.",
@@ -228,8 +228,8 @@ export const en = {
       current: "Location: {place}",
     },
     about: {
-      metaTitle: "About – sqrtx",
-      metaDescription: "sqrtx is where genuine businesses get found. Search by words or by photo.",
+      metaTitle: "About sqrtx – find businesses by words or photo",
+      metaDescription: "sqrtx is where genuine businesses get found. Search products and services by words or by photo, and see each business's own page with photos and contact details.",
       heading: "About sqrtx",
       body: "sqrtx is where genuine businesses get found. Businesses build a page for their products and services. Visitors search by words or by photo and find exactly what they need.\n\nWe built sqrtx on modern technology, so it is fast, secure and simple for everyone who uses it.\n\nOur mission is to support honest work and genuine businesses.\n\nQuestions? Write to us at support@sqrtx.co.",
       ownerTitle: "Do you run a business?",

@@ -49,6 +49,7 @@ export default async function BusinessHome({ params }: { params: Promise<{ lang:
     return (
       <>
         {jsonLd}
+        <h1 className="sr-only">{business.company_name}</h1>
         <ServiceList initial={services} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} intro={intro} />
       </>
     );
@@ -58,6 +59,7 @@ export default async function BusinessHome({ params }: { params: Promise<{ lang:
   return (
     <>
       {jsonLd}
+      <h1 className="sr-only">{business.company_name}</h1>
       <ProductList initial={initial} userId={business.user_id} slug={slug.toLowerCase()} currency={business.currency} intro={intro} />
     </>
   );

@@ -62,6 +62,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
 
   return (
     <main className="@container mx-auto flex w-full flex-col px-4 pt-12.5 pb-17.5 md:px-10 md:pb-25">
+      <h1 className="sr-only">{business.company_name}</h1>
       <div className="mx-auto flex w-full max-w-87.5 flex-col @min-[500px]:max-w-125 @min-[1030px]:max-w-256">
         <section className="flex flex-col gap-7.5 @min-[1030px]:flex-row @min-[1030px]:items-start @min-[1030px]:gap-14">
           <div className="flex flex-col @min-[500px]:w-123.5 @min-[500px]:self-center @min-[1030px]:w-117 @min-[1030px]:shrink-0 @min-[1030px]:self-start">
