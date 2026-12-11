@@ -11,6 +11,6 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const files = await getSitemapCount();
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/account$", "/account/", "/login$", "/register$", "/register/", "/forgot-password$", "/reset-password$"] },
-    sitemap: Array.from({ length: files }, (_, id) => `${SITE_ORIGIN}/sitemap/${id}.xml`),
+    sitemap: Array.from({ length: files }, (_, id) => `${SITE_ORIGIN}/sitemap/${id}.xml/`),
   };
 }
